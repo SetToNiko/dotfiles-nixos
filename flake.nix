@@ -8,7 +8,7 @@
     };
     # Theme Studio, a project of its own (github.com/SetToNiko/theme-studio)
     theme-studio = {
-      url = "github:SetToNiko/theme-studio/refactor/maintainability";
+      url = "github:SetToNiko/theme-studio";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

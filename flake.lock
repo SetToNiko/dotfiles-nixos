@@ -60,7 +60,6 @@
       },
       "original": {
         "owner": "SetToNiko",
-        "ref": "refactor/maintainability",
         "repo": "theme-studio",
         "type": "github"
       }
