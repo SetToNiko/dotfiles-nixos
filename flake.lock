@@ -51,15 +51,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1794958429,
-        "narHash": "sha256-cuxAsZ4h4W5uYywcuEuq91SYx+2dFYvuzppez2DwPIA=",
+        "lastModified": 1795733917,
+        "narHash": "sha256-qatMnFsfABEt3ZrxdY8vtfit6v/VCMKQlXvgM14VkDM=",
         "owner": "SetToNiko",
         "repo": "theme-studio",
-        "rev": "bd4df8f07ca5a866c41bc9912b75419e20a4b08e",
+        "rev": "068da69864061be16e39521e8645d96c73bdc144",
         "type": "github"
       },
       "original": {
         "owner": "SetToNiko",
+        "ref": "refactor/maintainability",
         "repo": "theme-studio",
         "type": "github"
       }

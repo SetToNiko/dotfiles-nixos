@@ -6,12 +6,12 @@
 # (configs/lock/ascii-boot.sh), which ascii-power runs during the dissolve, and
 # kept in /var/lib/ascii-boot. A plain `reboot` reuses the last set.
 # Neither host has an encrypted disk; this theme draws no passphrase prompt.
-# The greeter's font is the font preset's Monospace font, set by Theme
-# Studio's NixOS module (services.theme-studio.loginFont, from the
-# theme-studio flake input) from the greeter config below. (Plymouth plays
-# images and draws no text.)
+# The greeter's font is set in the greeter config below. Theme Studio no
+# longer manages the login screen (its refactor removed the NixOS module); the
+# font file stays in /var/lib/ascii-boot/font, a folder of the system fontconfig.
+# (Plymouth plays images and draws no text.)
 
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 let
   dir = "/var/lib/ascii-boot";
@@ -44,12 +44,23 @@ in
     themePackages = [ theme ];
   };
 
-  # Written by niko's session (ascii-boot; font-switch for the login font),
-  # read by plymouthd and lightdm
+  # Written by niko's session (ascii-boot), read by plymouthd and lightdm.
+  # font/ holds the greeter's font file.
   systemd.tmpfiles.rules = [
     "d ${dir} 0755 niko users -"
     "C ${dir}/greeter.png - - - - ${black}"
+    "d ${dir}/font 0755 niko users -"
   ];
+
+  # The greeter runs as lightdm and never sees the user's fonts: the font
+  # file is in a folder of the system fontconfig.
+  fonts.fontconfig.localConf = ''
+    <?xml version="1.0"?>
+    <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+    <fontconfig>
+      <dir>${dir}/font</dir>
+    </fontconfig>
+  '';
 
   services.displayManager.defaultSession = "none+i3";
   services.xserver.displayManager.lightdm = {
@@ -63,12 +74,11 @@ in
   # Minimal greeter: the finished image (centred and unscaled, like the
   # desktop) and a password box, black like the gaps between the characters.
   # Super+s / Super+r shut down / reboot from it. It has no session picker and
-  # always starts the default session. @FONT@ and @SIZE@ are filled in by
-  # font-switch (the Monospace font, in points).
-  services.theme-studio.loginFont = {
-    enable = true;
-    user = "niko";
-    template = ''
+  # always starts the default session. The whole file replaces the mini
+  # greeter module's own file (as Theme Studio's module did), with the font
+  # that font-switch last wrote there.
+  environment.etc."lightdm/lightdm-mini-greeter.conf".text = lib.mkForce (
+    builtins.replaceStrings [ "@FONT@" "@SIZE@" ] [ "JetBrainsMono Nerd Font Mono" "14pt" ] ''
       [greeter]
       user = niko
       show-password-label = false
@@ -103,6 +113,6 @@ in
       password-border-color = "#555555"
       password-border-width = 1px
       password-border-radius = 0
-    '';
-  };
+    ''
+  );
 }

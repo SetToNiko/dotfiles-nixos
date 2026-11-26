@@ -8,7 +8,7 @@
     };
     # Theme Studio, a project of its own (github.com/SetToNiko/theme-studio)
     theme-studio = {
-      url = "github:SetToNiko/theme-studio";
+      url = "github:SetToNiko/theme-studio/refactor/maintainability";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -35,7 +35,6 @@
             ./modules/base.nix
             ./hosts/${host}
             home-manager.nixosModules.home-manager
-            theme-studio.nixosModules.default
             {
               home-manager = {
                 useGlobalPkgs = true;
