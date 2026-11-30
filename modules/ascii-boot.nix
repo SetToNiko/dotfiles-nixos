@@ -1,6 +1,6 @@
 # Boot animation and login screen, both drawn from the desktop's ASCII wallpaper.
-# Plymouth fades the characters in one by one while the machine boots (the
-# reverse of ascii-power's shutdown dissolve). LightDM's mini greeter then shows
+# Plymouth pops the characters back in, in stuttering bursts, while the machine
+# boots (ascii-power's shutdown dissolve played backwards). LightDM's mini greeter then shows
 # the finished image with a small password box on top.
 # The images are made from the current desktop by `ascii-boot`
 # (configs/lock/ascii-boot.sh), which ascii-power runs during the dissolve, and
@@ -23,7 +23,7 @@ let
     cat > $d/ascii.plymouth <<EOF
     [Plymouth Theme]
     Name=ascii
-    Description=The ASCII wallpaper fading in
+    Description=The ASCII wallpaper popping back in
     ModuleName=script
 
     [script]

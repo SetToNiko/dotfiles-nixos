@@ -2,6 +2,9 @@
   description = "NixOS from scratch";
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/master";
+    # Android Studio and android-tools only, so they can update on their own:
+    # `nix flake update nixpkgs-android`
+    nixpkgs-android.url = "github:nixos/nixpkgs/master";
     home-manager = {
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -17,6 +20,7 @@
     {
       self,
       nixpkgs,
+      nixpkgs-android,
       home-manager,
       theme-studio,
       ...
@@ -35,6 +39,22 @@
             ./modules/base.nix
             ./hosts/${host}
             home-manager.nixosModules.home-manager
+            {
+              nixpkgs.overlays = [
+                (
+                  final: prev:
+                  let
+                    android = import nixpkgs-android {
+                      system = prev.stdenv.hostPlatform.system;
+                      config = prev.config; # keeps allowUnfree and the Android license
+                    };
+                  in
+                  {
+                    inherit (android) android-studio android-tools;
+                  }
+                )
+              ];
+            }
             {
               home-manager = {
                 useGlobalPkgs = true;

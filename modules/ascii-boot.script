@@ -1,13 +1,13 @@
-// Plymouth theme script: the desktop's ASCII wallpaper fades back in,
-// character by character, while the machine boots (the reverse of the
-// shutdown dissolve). Frames come from ascii-boot.sh, which writes them to
+// Plymouth theme script: the desktop's ASCII wallpaper pops back in, in
+// stuttering bursts, while the machine boots (the shutdown dissolve played
+// backwards). Frames come from ascii-boot.sh, which writes them to
 // /var/lib/ascii-boot (this theme's ImageDir) during the dissolve. That is on
 // the real root filesystem, so nothing shows until the initrd has switched
 // root; Plymouth then sees the files and the animation starts. With no frames,
 // and during shutdown and reboot, the screen just stays black.
 // Packaged by modules/ascii-boot.nix; ascii-boot.sh is in configs/lock.
 
-FPS = 12;       // frames per second in the set: fps in ascii-boot.sh
+FPS = 25;      // frames per second in the set: fps in ascii-boot.sh
 TICKS = 50;     // Plymouth calls refresh() this many times a second
 
 Window.SetBackgroundTopColor(0, 0, 0);
@@ -52,8 +52,8 @@ fun refresh() {
         global.ticks = 0;
     }
 
-    // Step through the frames, cross-fading each into the next so the
-    // characters fade smoothly between them
+    // Step through the frames, cross-fading each into the next (2 ticks a
+    // frame at 25 fps) so the short pops stay smooth
     global.ticks += 1;
     pos = global.ticks / TICKS * FPS;
     while (global.next && Math.Int(pos) > global.shown) {

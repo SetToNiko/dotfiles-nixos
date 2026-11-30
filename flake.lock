@@ -37,10 +37,27 @@
         "type": "github"
       }
     },
+    "nixpkgs-android": {
+      "locked": {
+        "lastModified": 1795274153,
+        "narHash": "sha256-T0RCH7UAMdNq1olYIW1iuY4Ga4ti+7H5QKdN/w/2lF8=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "d87e50635307e1e9a8f3bdbafc777dca17b41dca",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "master",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
+        "nixpkgs-android": "nixpkgs-android",
         "theme-studio": "theme-studio"
       }
     },

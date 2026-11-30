@@ -153,6 +153,7 @@ in
     shellAliases = {
       btw = "echo fresh nixos install btw";
       nrs = "sudo nixos-rebuild switch --flake ~/dotfiles-nixos#${host}";
+      nup = "nix flake update --flake ~/dotfiles-nixos && sudo nixos-rebuild switch --flake ~/dotfiles-nixos#${host}";
     };
     # dev <name>: enter a dev shell. Tries, in order:
     #   1. a full flake ref (anything containing '#' or ':'), used as-is
